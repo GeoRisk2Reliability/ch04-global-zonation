@@ -116,8 +116,8 @@ class ResamplingEstimate:
         Median of the valid resampled estimates, the point estimate of the
         book (Section 2.3.2).
     mpv : float
-        Mean of the valid resampled estimates (the "most probable value" of
-        the original paper).
+        Mean of the valid resampled estimates, for comparison. It is pulled
+        upwards by the long right tail of the estimates.
     point : float or None
         Corrected point estimate: the ``point_quantile`` quantile of the valid
         estimates (Section 2.3.3, Step 6), if ``point_quantile`` is given.
