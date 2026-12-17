@@ -108,12 +108,16 @@ def truth_quantile(values, true_value):
 
 
 class ResamplingEstimate:
-    """Most probable value, corrected point estimate and CI from resampled fits.
+    """Point estimate (median), mean and CI from resampled fits.
 
     Attributes
     ----------
+    median : float
+        Median of the valid resampled estimates, the point estimate of the
+        book (Section 2.3.2).
     mpv : float
-        Mean of the valid resampled estimates (most probable value).
+        Mean of the valid resampled estimates (the "most probable value" of
+        the original paper).
     point : float or None
         Corrected point estimate: the ``point_quantile`` quantile of the valid
         estimates (Section 2.3.3, Step 6), if ``point_quantile`` is given.
@@ -129,6 +133,7 @@ class ResamplingEstimate:
         self.n_valid = int(self.valid.sum())
         self.ncl = ncl
         self.mpv = float(np.mean(self.valid_values)) if self.n_valid else np.nan
+        self.median = float(np.median(self.valid_values)) if self.n_valid else np.nan
         lo, hi = quantile_matlab(self.valid_values, [(1 - ncl) / 2, 1 - (1 - ncl) / 2])
         self.ci = (float(lo), float(hi))
         self.point_quantile = point_quantile
@@ -136,10 +141,10 @@ class ResamplingEstimate:
                       if point_quantile is not None and self.n_valid else None)
 
     def summary(self):
-        s = ("%s: most probable value = %.3g, CI (NCL %.0f%%) = [%.3g, %.3g], "
-             "valid resamples = %d / %d" % (self.param, self.mpv, 100 * self.ncl,
-                                           self.ci[0], self.ci[1], self.n_valid,
-                                           len(self.values)))
+        s = ("%s: point estimate (median of the valid estimates) = %.3g, CI (NCL %.0f%%) = [%.3g, %.3g], "
+             "mean = %.3g, valid resamples = %d / %d" % (self.param, self.median, 100 * self.ncl,
+                                                        self.ci[0], self.ci[1], self.mpv,
+                                                        self.n_valid, len(self.values)))
         if self.point is not None:
             s += "\n    corrected point estimate (%.0f%% quantile of the valid estimates) = %.3g" % (
                 100 * self.point_quantile, self.point)
@@ -152,7 +157,7 @@ class ResamplingEstimate:
 def resampling_estimate(x, z, y, rp, ncl=0.95, param="lx", n_resample=500,
                         acf="exponential", trend="1", seed=None, n_jobs=1,
                         point_quantile=None):
-    """Step 8 of the resampling method: MPV, point estimate and CI of an ACD.
+    """Step 7 of the resampling method: point estimate (median) and CI of an ACD.
 
     ``ncl`` is the calibrated nominal confidence level and ``point_quantile``
     the calibrated quantile level for the corrected point estimate
