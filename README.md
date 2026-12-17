@@ -1,6 +1,6 @@
 # Chapter 4 - An Improved Global Zonation Method for Geotechnical Parameters
 
-Companion code for the book *Probabilistic Geotechnical Site Characterisation Using Limited Data* by Xiao-Hui Qi.
+Companion code for the book *Probabilistic Geotechnical Site Characterisation Using Limited Data* by Xiaohui Qi.
 
 This repository contains the Python code and data for Chapter 4 of the book. The chapter divides the boreholes along a tunnel into zones with different trends and variances, checks the method with simulated data, estimates the uncertainty of the zone boundaries by a parametric bootstrap, and shows by cross-validation how zonation improves spatial prediction.
 
